@@ -1,21 +1,32 @@
 # Scala Macros Survey
 
 ----
+
 # References
+- SIP 28/29: http://docs.scala-lang.org/sips/pending/inline-meta.html
+- http://scalamacros.org/
+  - http://scalamacros.org/paperstalks/2016-12-08-Scalax.pdf
+- http://scalameta.org/
 - http://docs.scala-lang.org/
+  - http://docs.scala-lang.org/overviews/macros/roadmap.html
+  - http://docs.scala-lang.org/overviews/macros/overview.html
+  - http://docs.scala-lang.org/overviews/quasiquotes/intro.html
+  - http://docs.scala-lang.org/overviews/macros/bundles.html
+  - http://docs.scala-lang.org/overviews/macros/changelog211.html
+    - 16: knownDirectSubclasses is broken  
+      cf Racket two-pass expansion? make explicit?
+- https://github.com/scalamacros/macrology201 (hub)
+  - links to more stuff:
+  - http://scalamacros.org/paperstalks/2014-02-04-WhatAreMacrosGoodFor.pdf
+  - http://scalamacros.org/paperstalks/2014-03-01-MacrosVsTypes.pdf
+  - http://scalamacros.org/paperstalks/2013-09-19-PhilosophyOfScalaMacros.pdf
+  - http://scalamacros.org/paperstalks/2014-03-02-RethinkingScalaMacros.pdf
+  - http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.308.880
+  - https://github.com/amirsh/master-thesis
+- https://github.com/scalameta/paradise
 - https://www.tutorialspoint.com/scala/
 - http://www.warski.org/blog/2012/12/starting-with-scala-macros-a-short-tutorial/
-- https://docs.scala-lang.org/overviews/macros/overview.html
-- https://docs.scala-lang.org/overviews/quasiquotes/intro.html
-- https://docs.scala-lang.org/overviews/macros/bundles.html
-- https://github.com/scalamacros/macrology201 (hub)
-- http://scalamacros.org/
 - http://www.bbartosz.com/blog/2016/01/23/scala-macros-part-1/
 - https://www.safaribooksonline.com/blog/2013/12/20/scala-macros-that-wont-kill-you/
-- http://scalameta.org/
 - http://blog.xebia.com/compile-time-evaluation-scala-macros/
 - http://imranrashid.com/posts/learning-scala-macros/
-- http://docs.scala-lang.org/overviews/macros/changelog211.html
-  - 16: knownDirectSubclasses is broken  
-    cf Racket two-pass expansion? make explicit?
-- https://docs.scala-lang.org/overviews/macros/roadmap.html
