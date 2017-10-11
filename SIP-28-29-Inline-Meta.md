@@ -6,11 +6,38 @@ References:
 - appendix B (def macros: macro expansion): https://gist.github.com/xeno-by/5dde62aedcc23afc85ecf4d795ac67c2
 - appendix C (scala.meta: high-level overview): https://gist.github.com/xeno-by/9741ce7532cb30368b3753521bbfce4e
 
+----
+# Main SIP
+
+Summary of changes:
+1. macro support decomposed into two new language features: `inline` defs and `meta` expressions
+2. macros use `scala.meta` rather than `scala.reflect`
+3. lost or out of scope: whitebox macros, macro annotations, some compile-time APIs
+
 ## Objection: inline/meta decomposition
 
 The proposal tries to decompose macros into two features: `inline` defs and `meta` expressions. But macros require behavior that is not just the composition of the behaviors of the two forms.
 
 If `C` is an expression-holed context, then it should be the case that `C[e] = C[identity(e)] = C[(() => e)()]`. But this principle is violated if only immediate `meta` forms act as macros, when `C` is `inline def m(<args>) = []`.
+
+----
+# Appendix A (def macros: feature interaction)
+
+re macros inside of types inside of terms => scope extrusion problems?
+
+re macro constructors: seems like factory methods might be good enough
+
+re partial applications of macros: unclear
+
+----
+# Appendix B (def macros: macro expansion)
+
+Why not formalize a representative fragment of Scala type system, including implicit explication and macro expansion?
+
+Q (double check): Suppose that `m(e)` introduces a local implicit. Can that implicit affect `e`? (I think no, since expansion and explication is innermost-outward.) If it could, and if that implicit can refer to a local variable, that might be a problem for eg the `spore` macro.
+
+----
+# Appendix C (scala.meta: high-level overview)
 
 ## Clarify: AST, Mirror meanings
 
