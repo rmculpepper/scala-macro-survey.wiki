@@ -1,5 +1,8 @@
 # Scala Macros Survey
 
+- [Notes on SIP 28-29: Inline/Meta & Appendices](SIP-28-29-Inline-Meta)
+
+
 ----
 
 # References
