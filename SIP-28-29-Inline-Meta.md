@@ -1,9 +1,10 @@
 # SIP 28/29 Inline Meta
 
-Reference: http://docs.scala-lang.org/sips/pending/inline-meta.html
-Appendix A (def macros: feature interaction): https://gist.github.com/xeno-by/e26a904051a171e4bc8b9096630220a7
-Appendix B (def macros: macro expansion): https://gist.github.com/xeno-by/5dde62aedcc23afc85ecf4d795ac67c2
-Appendix C (scala.meta: high-level overview): https://gist.github.com/xeno-by/9741ce7532cb30368b3753521bbfce4e
+References:
+- main: http://docs.scala-lang.org/sips/pending/inline-meta.html
+- appendix A (def macros: feature interaction): https://gist.github.com/xeno-by/e26a904051a171e4bc8b9096630220a7
+- appendix B (def macros: macro expansion): https://gist.github.com/xeno-by/5dde62aedcc23afc85ecf4d795ac67c2
+- appendix C (scala.meta: high-level overview): https://gist.github.com/xeno-by/9741ce7532cb30368b3753521bbfce4e
 
 ## Objection: inline/meta decomposition
 
@@ -23,7 +24,7 @@ A compiler might have several different notions of AST corresponding to differen
     for example, a surface ref `X` could be represented by an AST `z.y.X`
     or by an AST `X` with a resolve field/method that returns `z.y.X`
   - and macro expansion (innermost-first order of expansion documented in appendix, seems most reasonable)
-- after other built-in desugarings
+- after other built-in desugarings (eg for loops to method calls?)
   - cf Chez "cp0"?
 
 Likewise, the Mirror represents information about the context, but what information?
@@ -32,6 +33,6 @@ Likewise, the Mirror represents information about the context, but what informat
   - any definition that happens to have been encountered by compiler (nondeterministic?)
 - What about global state? (ie, what side effects due to macros are visible?)
 
-At the file level, we can phrase these questions as follows: given `scalac a.scala b.scala` **where neither file imports from the other**, are facts about the compilation of `a.scala` visible to macros used in `b.scala` (or vice versa)? Likewise for different levels of granularity.
+At the file level, we can phrase these questions as follows: given `scalac a.scala b.scala` *where neither file imports from the other*, are facts about the compilation of `a.scala` visible to macros used in `b.scala` (or vice versa)? Likewise for different levels of granularity.
 
-Idea: Mirror could offer managed (transaction-like?) state. That might help compilers expose a more deterministic compile-time state. (But only be reducing effect visibility---is that a relevant problem?). Also, tools (eg IDEs) could track reads and writes, avoid unneeded re-expansions on changes.
+*Idea*: Mirror could offer managed (transaction-like?) state. That might help compilers expose a more deterministic compile-time state. (But only be reducing effect visibility---is that a relevant problem?). Also, tools (eg IDEs) could track reads and writes, avoid unneeded re-expansions on changes.
