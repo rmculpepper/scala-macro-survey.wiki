@@ -26,6 +26,12 @@
   - http://scalamacros.org/paperstalks/2014-03-02-RethinkingScalaMacros.pdf
   - http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.308.880
   - https://github.com/amirsh/master-thesis
+
+Olaf:
+- http://scala-lang.org/blog/2017/10/09/scalamacros.html
+- https://contributors.scala-lang.org/t/whitebox-def-macros/1210
+
+Misc
 - https://github.com/scalameta/paradise
 - https://www.tutorialspoint.com/scala/
 - http://www.warski.org/blog/2012/12/starting-with-scala-macros-a-short-tutorial/
