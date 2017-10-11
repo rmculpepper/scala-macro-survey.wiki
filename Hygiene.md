@@ -40,9 +40,9 @@ Should resolution be sensitive to local imports? Suppose that both `A` and `B` h
 Should `m()` expand to `A.X` or `B.X`? If the latter, then quasiquotations should close over their lexical import environments. But they may contain nonsensical entries, eg involving local variables of the macro transformer. (Actually, to get `A.X`, the quasiquotation still needs to close over an import set; it's just a different one.)
 
 ----
-## A bad idea: putting hygiene in quasiquote
+## A bad alternative approach: putting hygiene in quasiquote
 
-Closure implements "hygiene" in quasiquote. It requires local variables to be marked with a sigil (`$`, IIRC); it replaces those with fresh names, and it resolves other identifiers.
+Closure implements "hygiene" in quasiquote. It requires local variables to be marked with a sigil (`$`, IIRC); it replaces those with fresh names, and it resolves other identifiers. Adapting the approach *with the "freshening" sigil* might be workable. (How would it interact with use of quasiquote as pattern instead of as expression?)
 
 It would be nice if we could omit the sigil that distinguishes to-freshen from to-resolve names. But then quasiquote doesn't have information to do eager alpha-conversion/resolution. Consider the following example:
 
