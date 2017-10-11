@@ -44,3 +44,11 @@ Reference hygiene implies at a minimum that
     e = meta { reify { e } } = meta { q"e" }
 
 Q: Is that true if `e` contains `this`?
+
+## Ideas for Examples from Racket
+
+parser generators, compilation of other kinds of automata
+
+cf "the web-server language", serializable closures and continuations
+- also similar to `async/await`, deep code traversal
+
