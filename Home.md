@@ -1,7 +1,7 @@
 # Scala Macros Survey
 
 - [Notes on SIP 28-29: Inline/Meta & Appendices](SIP-28-29-Inline-Meta)
-
+- [Notes on Burmako slides 2013-2014](Burmako-Slides)
 
 ----
 
