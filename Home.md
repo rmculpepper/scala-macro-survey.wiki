@@ -30,3 +30,14 @@
 - https://www.safaribooksonline.com/blog/2013/12/20/scala-macros-that-wont-kill-you/
 - http://blog.xebia.com/compile-time-evaluation-scala-macros/
 - http://imranrashid.com/posts/learning-scala-macros/
+
+----
+# Misc notes
+
+## Hygiene
+
+Reference hygiene implies at a minimum that
+
+    e = meta { reify { e } } = meta { q"e" }
+
+Q: Is that true if `e` contains `this`?
