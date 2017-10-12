@@ -14,7 +14,13 @@ Summary of changes:
 2. macros use `scala.meta` rather than `scala.reflect`
 3. lost or out of scope: whitebox macros, macro annotations, some compile-time APIs
 
-## Objection: inline/meta decomposition
+## Objections
+
+### pow example
+
+Is constant folding specified by language? If not, this should be undefined behavior. (cf Macro Writer's Bill of Rights)
+
+### inline/meta decomposition
 
 The proposal tries to decompose macros into two features: `inline` defs and `meta` expressions. But macros require behavior that is not just the composition of the behaviors of the two forms.
 
