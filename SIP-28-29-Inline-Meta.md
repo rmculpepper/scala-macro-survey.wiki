@@ -16,15 +16,19 @@ Summary of changes:
 
 ## Objections
 
-### pow example
+### inline reduction order
 
-Is constant folding specified by language? If not, this should be undefined behavior. (cf Macro Writer's Bill of Rights)
+Inline reduction is outermost-inward (as opposed to previous macro expansion, which is innermost-outward). But when applied to macros, that breaks "deep analysis" macros like `spore`. Consider a spore that contains an inner macro call that introduces a free reference to an enclosing variable (possibly through the use of implicits).
 
 ### inline/meta decomposition
 
 The proposal tries to decompose macros into two features: `inline` defs and `meta` expressions. But macros require behavior that is not just the composition of the behaviors of the two forms.
 
 If `C` is an expression-holed context, then it should be the case that `C[e] = C[identity(e)] = C[(() => e)()]`. But this principle is violated if only immediate `meta` forms act as macros, when `C` is `inline def m(<args>) = []`.
+
+### pow example
+
+Is constant folding specified by language? If not, this should be undefined behavior. (cf Macro Writer's Bill of Rights)
 
 ----
 # Appendix A (def macros: feature interaction)
