@@ -35,3 +35,7 @@ Longer-term, maybe types for def, traits, etc could be modeled in Squid directly
 By default, quasiquotations are elaborated with the quasiquote-site implicit environment.
 
 Q Can the implicit environment contain bindings that the use-site does not? (ie a kind of scope extrusion)
+
+In general, macros probably want use-site implicit env. Two thoughts for that:
+1. Add implicit arguments to macro signature. (But this only works if implicits are fixed, implicit types depend only on argument types.)
+2. Add API to instantiate implicits using use-site implicit env (TODO: signature?)
