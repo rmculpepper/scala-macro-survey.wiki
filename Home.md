@@ -1,5 +1,6 @@
 # Scala Macros Survey
 
+- [Squid](Squid)
 - [Syntax Trees](Syntax-Trees)
 
 - [Notes on SIP 28-29: Inline/Meta & Appendices](SIP-28-29-Inline-Meta)
