@@ -27,7 +27,8 @@ Olaf says one major missing piece is ability to generate (anonymous?) objects. B
 Longer-term, maybe types for def, traits, etc could be modeled in Squid directly. But there are the following challenges:
 1. defs have complicated types (overloading etc)
 2. def arg names matter, unlike local variable names; in particular, they can be used as keyword/labeled arguments, so they can't be renamed (or at least, it's more complicated; cf Racket class internal/external names)
-3. ....?
+3. are object etc types and scoping rules representable using Scala types? (by comparison, without structural/record types, the type environment wouldn't be representable)
+4. ...?
 
 ## Interactions with implicits
 
