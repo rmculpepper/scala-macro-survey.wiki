@@ -1,0 +1,36 @@
+# Unifying Analytic and Statically-Typed Quasiquotes (Lionel Parreaux, Antoine Voizard, Amir Shaikhha, Christoph Koch)
+
+Like MetaML, lambda-circle, etc but with better type-environment handling.
+
+The type `code[T, C]` represents an expression of type `T` in context (type environment) `C`, where is a "structural type"(?), kind of like a record type. Opening a lambda expression (of type `code[T=>S, C]`) by matching it against `code"{ x:T => $body }"` binds `body` to a `code[S, C{x:T}]`.
+
+Macros would be implemented by transformers polymorphic in the context argument (because they receive open terms, where the context depends on the macro use site).
+
+(TODO: compare with FreshML and other nominal-logical approaches. Is it fundamentally important that in Squid the free name is supplied in the pattern rather than freshly generated?)
+
+# Issues
+
+## Contexts and polymorphism
+
+Olaf says structural types are not record types. What's the difference? Is it important?
+
+If we fetch the body of a `code[S=>T,C]` lambda-expression and get the `code[T,C{x:S}]` body, does `C{x:S}` mean that `x` must not already belong to `C`? Can we mistakenly collapse distinct bound variables of the same type? (IIUC if they have different types we'd get a type error... verify.)
+
+## Coverage
+
+What fraction of macro use cases does it handle?
+
+### Defs, Traits, Objects, etc
+
+Olaf says one major missing piece is ability to generate (anonymous?) objects. But it seems likely that Squid can be easily extended with defs, objects, etc as long as the def names and types are fixed. That is, `code"... def f() = $e ..."` is okay, but `code"... def $name() = $e ..."` is not okay. That restricted support might be sufficient for most macros in practice.
+
+Longer-term, maybe types for def, traits, etc could be modeled in Squid directly. But there are the following challenges:
+1. defs have complicated types (overloading etc)
+2. def arg names matter, unlike local variable names; in particular, they can be used as keyword/labeled arguments, so they can't be renamed (or at least, it's more complicated; cf Racket class internal/external names)
+3. ....?
+
+## Interactions with implicits
+
+By default, quasiquotations are elaborated with the quasiquote-site implicit environment.
+
+Q Can the implicit environment contain bindings that the use-site does not? (ie a kind of scope extrusion)
