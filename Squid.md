@@ -2,7 +2,7 @@
 
 Like MetaML, lambda-circle, etc but with better type-environment handling.
 
-The type `code[T, C]` represents an expression of type `T` in context (type environment) `C`, where is a "structural type"(?), kind of like a record type. Opening a lambda expression (of type `code[T=>S, C]`) by matching it against `code"{ x:T => $body }"` binds `body` to a `code[S, C{x:T}]`.
+The type `code[T, C]` represents an expression of type `T` in context (type environment) `C`, where `C` is a "structural type"(?), kind of like a record type. Opening a lambda expression (of type `code[T=>S, C]`) by matching it against `code"{ x:T => $body }"` binds `body` to a `code[S, C{x:T}]`.
 
 Macros would be implemented by transformers polymorphic in the context argument (because they receive open terms, where the context depends on the macro use site).
 
