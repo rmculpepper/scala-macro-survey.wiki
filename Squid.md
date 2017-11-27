@@ -8,13 +8,13 @@ Macros would be implemented by transformers polymorphic in the context argument 
 
 (TODO: compare with FreshML and other nominal-logical approaches. Is it fundamentally important that in Squid the free name is supplied in the pattern rather than freshly generated?)
 
-# Issues
+# Issues and Open Questions
 
 ## Contexts and polymorphism
 
 Olaf says structural types are not record types. What's the difference? Is it important?
 
-If we fetch the body of a `code[S=>T,C]` lambda-expression and get the `code[T,C{x:S}]` body, does `C{x:S}` mean that `x` must not already belong to `C`? Can we mistakenly collapse distinct bound variables of the same type? (IIUC if they have different types we'd get a type error... verify.)
+If we fetch the body of a `code[S=>T,C]` lambda-expression and get the `code[T,C{x:S}]` body, does `C{x:S}` mean that `x` must not already belong to `C`? Can we mistakenly collapse distinct bound variables of the same type? (IIUC if they have different types we'd get a type error... verify.) (Maybe allowing this is why Squid is simpler than Romeo.)
 
 ## Coverage
 
