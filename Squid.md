@@ -39,3 +39,24 @@ Q Can the implicit environment contain bindings that the use-site does not? (ie 
 In general, macros probably want use-site implicit env. Two thoughts for that:
 1. Add implicit arguments to macro signature. (But this only works if implicits are fixed, implicit types depend only on argument types.)
 2. Add API to instantiate implicits using use-site implicit env (TODO: signature?)
+
+----
+# Brainstorming about extensions
+
+## Fixed-interface Traits/Objects/etc
+
+Straightforward?
+
+## Declarations
+
+Add a type `decls[D,C]` where `C` represents the context as before and `D` represents the declared names and their types. For example, `code"val x : Int = 5; val y : T = ..."` would have type `code[{x:Int,y:T},C]`.
+
+Problems:
+- What about method decls?
+  - Need type corresponding to method type, but method types are very complicated in their full generality.
+    - overloading
+    - method args are meaningful, can be used as keyword arguments
+  - Does `def x : T = ...` say `x` has an "ordinary type" or a "method type" or both?
+- What about type decls?
+
+Note: Distinguish *solvable* vs *directly/easily encodable in Scala types*.
