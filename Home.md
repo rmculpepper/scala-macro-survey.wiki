@@ -1,22 +1,30 @@
 # Scala Macros Survey
 
-- [Squid](Squid)
-- [Syntax Trees](Syntax-Trees)
-
-- [Notes on SIP 28-29: Inline/Meta & Appendices](SIP-28-29-Inline-Meta)
-- [Notes on Burmako slides 2013-2014](Burmako-Slides)
-- [Notes on "Two Approaches ..." paper (2017)](2017-Two-Approaches)
-
-----
-
 # References
+
+## Introduction
+
+- Eugene's early presentations:
+  - [What are macros good for?](http://scalamacros.org/paperstalks/2014-02-04-WhatAreMacrosGoodFor.pdf)
+  - [Macros vs Types](http://scalamacros.org/paperstalks/2014-03-01-MacrosVsTypes.pdf)
+  - [Philosophy of Scala Macros](http://scalamacros.org/paperstalks/2013-09-19-PhilosophyOfScalaMacros.pdf)
+  - good for historical perspective, motivation
+- Documentation at http://docs.scala-lang.org/overviews/macros/overview.html
+  - AFAICT, you must use the Contents bar to the right to navigate sections.
+- Paper: (Two Approaches to Portable Macros)[https://infoscience.epfl.ch/record/231413/files/gestalt.pdf]
+  - explains many of the headaches of current Scala low-level macro system
+  - candidate for a better low-level (or medium-level?) macro system
+- Paper: (Unifying Analytic and Statically-Typed Quasiquotes)[https://infoscience.epfl.ch/record/232427/files/%5Bv.2.10%5D%20qq_unif_popl18.pdf]
+  - see [MetaML](https://digitalcommons.ohsu.edu/cgi/viewcontent.cgi?article=1246&context=csetech) for an introduction to multi-stage programming with typed quasiquotation
+  - candidate for a foundation of a high-level macro system
+
+## Misc References
 - SIP 28/29: http://docs.scala-lang.org/sips/pending/inline-meta.html
 - http://scalamacros.org/
   - http://scalamacros.org/paperstalks/2016-12-08-Scalax.pdf
 - http://scalameta.org/
 - http://docs.scala-lang.org/
   - http://docs.scala-lang.org/overviews/macros/roadmap.html
-  - http://docs.scala-lang.org/overviews/macros/overview.html
   - http://docs.scala-lang.org/overviews/quasiquotes/intro.html
   - http://docs.scala-lang.org/overviews/macros/bundles.html
   - http://docs.scala-lang.org/overviews/macros/changelog211.html
@@ -45,15 +53,18 @@ Misc
 - http://imranrashid.com/posts/learning-scala-macros/
 
 ----
+
+# My Notes
+- [Squid](Squid)
+- [Syntax Trees](Syntax-Trees)
+
+- [Notes on SIP 28-29: Inline/Meta & Appendices](SIP-28-29-Inline-Meta)
+- [Notes on Burmako slides 2013-2014](Burmako-Slides)
+- [Notes on "Two Approaches ..." paper (2017)](2017-Two-Approaches)
+
+----
+
 # Misc notes
-
-## Hygiene
-
-Reference hygiene implies at a minimum that
-
-    e = meta { reify { e } } = meta { q"e" }
-
-Q: Is that true if `e` contains `this`?
 
 ## Ideas for Examples from Racket
 
@@ -61,4 +72,3 @@ parser generators, compilation of other kinds of automata
 
 cf "the web-server language", serializable closures and continuations
 - also similar to `async/await`, deep code traversal
-
