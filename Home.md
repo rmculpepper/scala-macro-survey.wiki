@@ -11,10 +11,10 @@
   - good for historical perspective, motivation
 - Documentation at http://docs.scala-lang.org/overviews/macros/overview.html
   - AFAICT, you must use the Contents bar to the right to navigate sections.
-- Paper: (Two Approaches to Portable Macros)[https://infoscience.epfl.ch/record/231413/files/gestalt.pdf]
+- Paper: [Two Approaches to Portable Macros](https://infoscience.epfl.ch/record/231413/files/gestalt.pdf)
   - explains many of the headaches of current Scala low-level macro system
   - candidate for a better low-level (or medium-level?) macro system
-- Paper: (Unifying Analytic and Statically-Typed Quasiquotes)[https://infoscience.epfl.ch/record/232427/files/%5Bv.2.10%5D%20qq_unif_popl18.pdf]
+- Paper: [Unifying Analytic and Statically-Typed Quasiquotes](https://infoscience.epfl.ch/record/232427/files/%5Bv.2.10%5D%20qq_unif_popl18.pdf)
   - see [MetaML](https://digitalcommons.ohsu.edu/cgi/viewcontent.cgi?article=1246&context=csetech) for an introduction to multi-stage programming with typed quasiquotation
   - candidate for a foundation of a high-level macro system
 
